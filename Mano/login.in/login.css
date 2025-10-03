@@ -1,0 +1,158 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(220deg, #000000c2,#090924c2, #07076ee1, #000000e1, #080404da);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeBg 10s infinite alternate;
+  padding: 15px;
+}
+/* x*/
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  background-color: #00000002;
+  color: rgb(255, 255, 255);
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.close-btn:hover {  
+  transform: scale(1.1);
+  background-color: #d99d0400;
+}
+.close-btn:active {
+  transform: scale(0.95);
+}
+.container {
+  background: #ffffff2a;
+  padding: 30px 25px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.63);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  animation: popIn 2s ease forwards;
+}
+h1 {
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+.login-box {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+label {
+  text-align: left;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+input {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #4facfe;
+  box-shadow: 0 0 5px #4facfe;
+}
+
+.login-btn {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #4facfe;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #00c6ff;
+}
+
+.row.links {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.forgot-link, .create-link {
+  font-size: 14px;
+  color: #4facfe;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.forgot-link:hover, .create-link:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 15px;
+    max-width: 100%;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  input, .login-btn {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .row.links {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .forgot-link, .create-link {
+    font-size: 13px;
+  }
+}
+    input {
+      padding: 10px;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #f0b105;
+      border: none;
+      color: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #d99c04;
+    }

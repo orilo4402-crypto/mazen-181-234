@@ -1,0 +1,137 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(220deg, #000000c2,#090924c2, #07076ee1, #000000e1, #080404da);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeBg 10s infinite alternate;
+  padding: 15px;
+}
+/* x*/
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  background-color: #00000002;
+  color: rgb(255, 255, 255);
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.close-btn:hover {  
+  transform: scale(1.1);
+}
+.close-btn:active {
+  transform: scale(0.95);
+}
+.container {
+  background: #ffffff2a;
+  padding: 35px 25px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  animation: popIn 1s ease forwards;
+}
+h1 {
+  margin-bottom: 20px;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: bold;
+}
+.signup-box {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+label {
+  font-size: 14px;
+  color: #ffffff;
+}
+input {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+input:focus {
+  border-color: #4facfe;
+  box-shadow: 0 0 5px rgba(79,172,254,0.7);
+}
+.signup-btn {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #4facfe;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease,0.3s ease;
+}
+.signup-btn:hover {
+  background: #00c6ff;
+  transform: scale(1.03);
+}
+.signup-btn:active {
+  transform: scale(0.97);
+}
+.row {
+  margin-top: 18px;
+}
+.row a {
+  font-size: 14px;
+  color: #4facfe;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.row a:hover {
+  text-decoration: underline;
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 15px;
+    max-width: 100%;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  input, .signup-btn {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .row a {
+    font-size: 13px;
+  }
+}

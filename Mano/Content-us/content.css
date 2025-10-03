@@ -1,0 +1,322 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  font-family: Arial, sans-serif;
+  color: #111;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #0f2027;
+  color: white;
+}
+::-webkit-scrollbar {
+  width: 7px;
+  background-color: #00000000;
+}
+::-webkit-scrollbar-track {
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #04088798, #2c2c2c00);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f4433600, #e91e6200);
+}
+/*  */
+.arrows {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+/* الأسهم */
+.arrows span {
+  position: absolute;
+  display: block;
+  font-size: 22px;
+  color: rgba(240, 177, 5, 0.6);
+  bottom: -50px;
+  animation: riseArrows 12s linear infinite;
+}
+.arrows span:nth-child(1) { left: 15%; animation-duration: 10s; font-size: 56px; }
+.arrows span:nth-child(2) { left: 30%; animation-duration: 14s; font-size: 45px; }
+.arrows span:nth-child(3) { left: 50%; animation-duration: 9s;  font-size: 30px; }
+.arrows span:nth-child(4) { left: 70%; animation-duration: 13s; font-size: 98px; }
+.arrows span:nth-child(5) { left: 85%; animation-duration: 7s; font-size: 35px; }
+@keyframes riseArrows {
+  0%   { transform: translateY(0) scale(1); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(-1200px) scale(1.3); opacity: 0; }
+}
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #000000, #000000, #000000f6, #010136, #000000);
+  overflow: hidden;
+  z-index: -1;
+}
+/* */
+.animated-bg::before,
+.animated-bg::after {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background-image: 
+    radial-gradient(circle, rgba(2, 25, 58, 0.327) 2px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.298) 2px, transparent 2px),
+    radial-gradient(circle, rgba(243, 245, 244, 0.382) 2px, transparent 2px);
+  background-size: 80px 80px, 120px 120px, 150px 150px;
+  animation: moveBg 50s linear infinite;
+}
+.animated-bg::after {
+  animation-direction: reverse;
+  opacity: 0.6;
+}
+@keyframes moveBg {
+  from {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  to {
+    transform: rotate(360deg) translate(0, 0);
+  }
+}
+/* X */
+.close-btn i{
+  color: #ddd;
+}
+.close-btn i:hover{
+  color: #f0b105d7;
+}
+.close-btn{
+  display: flex;
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 32px;
+  color: #ffffff;
+  cursor: pointer;
+  z-index: 10000;
+}
+@media (max-width: 768px) {
+  .close-btn {
+    display: block;
+  }
+}
+header {
+  box-shadow: 0 0 2px 50% #f0b1057a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 15px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  background: linear-gradient(#f0b10500, #0530f069) no-repeat center;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  border-radius: 0;
+  padding: 40px 20px;
+  background-size: cover;
+  background-position: center;
+}
+.logoo {
+  display: flex;
+  align-items: center;
+}
+.logoo img {
+  width: 40px;
+  margin-right: 10px;
+}
+.logoo h1 {
+  color: #f0b105;
+  font-size: 18px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #f0b105;
+  width: 0;
+  animation: typing  0.9s  forwards, blink 0.7s infinite;
+}
+@keyframes typing {
+  to {
+    width: 10.3ch;  
+    border-radius: 20% 20% 90px 50px;
+  }
+}
+/* Logo */
+.logoo img {
+  width: 40px;
+  margin-right: 10px;
+}
+.logoo h1 {
+  color: #f0b105;
+  font-size: 16px;
+  font-weight: bold;
+}
+/* Buttons */
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.auth-buttons .login,
+.auth-buttons .create {
+  padding: 6px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.auth-buttons .login {
+  background: transparent;
+  border: 1px solid #f3b918;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.auth-buttons .login:hover {
+  background: #f3b918;
+  color: #000;
+}
+.auth-buttons .create {
+  background: #fff;
+  border: none;
+  font-weight: 800;
+}
+.auth-buttons .create:hover {
+  background: #f3b918;
+  color: #000;
+}
+.auth-buttons i {
+  font-size: 24px;
+  color: #f0b105;
+}
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+}
+.hero {
+  flex: 1;
+}
+.hero-text {
+  flex: 1;
+}
+.hero-text h1 {
+  font-size: 42px;
+  font-weight: bold;
+  line-height: 1.3;
+  color: #fff;
+}
+.hero-text h1 span {
+  color: #f3b918;
+}
+.hero-text p {
+  margin: 20px 0 40px;
+  color: #ddd;
+  font-size: 16px;
+}
+/* CTA */
+.Open-Account a {
+  background: #f0b105;  
+  color: #000000;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 700;
+}
+.Open-Account a:hover {
+  background: #f0b105ca;
+  color: #000000d2;
+}
+/* Social Icons */
+.socials {
+  margin-top: 50px;
+}
+.socials a {
+  display: inline-block;
+  margin-right: 15px;
+  font-size: 28px;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+.socials a:hover {
+  color: #f0b105; 
+}
+@media (max-width: 1024px) {
+  .hero-text h1 {
+    font-size: 34px;
+  }
+  .hero-text p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 15px;
+  }
+  .hero-text h1 {
+    font-size: 28px;
+  }
+  .hero-text p {
+    font-size: 14px;
+    margin: 15px 0 25px;
+  }
+  .auth-buttons {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+}
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 10px;
+    gap: 20px;
+  }
+  .hero-text h1 {
+    font-size: 22px;
+  }
+  .hero-text p {
+    font-size: 13px;
+  }
+  .Open-Account a {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+  .socials a {
+    font-size: 24px;
+    margin-right: 10px;
+  }
+}
